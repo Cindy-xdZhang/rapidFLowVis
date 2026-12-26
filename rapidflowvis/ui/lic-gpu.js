@@ -9,6 +9,7 @@ const licGPU=(()=>{
     }`;
   const fragment=`#version 300 es
     precision highp float;
+    precision highp int;
     precision highp sampler2D;
     in vec2 uv;
     out vec4 result;
@@ -35,6 +36,8 @@ const licGPU=(()=>{
     }
     void main(){
       vec4 value=sampleAt(uv);
+      // A missing measurement is transparent. A valid stagnation point stays visible.
+      if(value.a<.5){result=vec4(0.);return;}
       float sum=noiseAt(uv),weight=1.;
       for(int side=-1;side<=1;side+=2){
         vec2 pos=uv;
@@ -46,6 +49,7 @@ const licGPU=(()=>{
             vec2 b=direction(pos+.5*h*a);
             vec2 c=direction(pos+.5*h*b);
             vec2 d=direction(pos+h*c);
+            if(min(dot(b,b),min(dot(c,c),dot(d,d)))<.01)break;
             a=(a+2.*b+2.*c+d)/6.;
           }
           pos+=h*a;

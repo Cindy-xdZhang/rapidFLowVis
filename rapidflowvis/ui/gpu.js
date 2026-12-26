@@ -47,7 +47,9 @@ const flowGPU=(()=>{
       if(kind==3){
         vec3 q=world-planeOrigin;
         vec2 uv=vec2(dot(q,planeU),dot(q,planeV));
-        rgba=vec4(texture(ramp,uv).rgb,opacity);
+        vec4 pixel=texture(ramp,uv);
+        if(pixel.a<.5)discard;
+        rgba=vec4(pixel.rgb/pixel.a,opacity);
         return;
       }
       if(kind==2&&distance(gl_PointCoord,vec2(.5))>.5)discard;

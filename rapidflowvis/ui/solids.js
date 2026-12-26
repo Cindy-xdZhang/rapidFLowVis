@@ -14,19 +14,30 @@ const solids=(()=>{
       }
     }else{
       if(!Object.hasOwn(names,kind))throw Error('不支持的几何类型');
-      const n=40,tau=2*Math.PI,rows=kind==='sphere'?21:kind==='torus'?17:4;
-      for(let j=0;j<rows;j++){
-        const f=j/(rows-1),b=f*tau;
-        let r,z;
-        if(kind==='sphere'){r=.5*Math.sin(b/2);z=-.5*Math.cos(b/2);}
-        else if(kind==='torus'){r=.36+.14*Math.cos(b);z=.14*Math.sin(b);}
-        else{r=(j===1||j===2&&kind!=='cone') ? .5 : 0;z=j<2?-.5:.5;}
-        for(let i=0;i<n;i++){
-          vertices.push([r*Math.cos(tau*i/n),r*Math.sin(tau*i/n),z]);
-          if(!j)continue;
-          const a=(j-1)*n+i,c=(j-1)*n+(i+1)%n;
-          faces.push([a,c,c+n],[a,c+n,a+n]);
+      const n=40,tau=2*Math.PI,rings=[];
+      // Share the seam and use a single vertex at each pole or cap center.
+      function ring(r,z){
+        const start=vertices.length;
+        for(let i=0;i<(r===0?1:n);i++)vertices.push([r*Math.cos(tau*i/n),r*Math.sin(tau*i/n),z]);
+        rings.push(i=>start+(r===0?0:i%n));
+      }
+      if(kind==='torus'){
+        for(let j=0;j<16;j++)ring(.36+.14*Math.cos(tau*j/16),.14*Math.sin(tau*j/16));
+        rings.push(rings[0]);
+      }else{
+        ring(0,-.5);
+        if(kind==='sphere'){
+          for(let j=1;j<20;j++)ring(.5*Math.sin(Math.PI*j/20),-.5*Math.cos(Math.PI*j/20));
+        }else{
+          ring(.5,-.5);
+          if(kind==='cylinder')ring(.5,.5);
         }
+        ring(0,.5);
+      }
+      for(let j=1;j<rings.length;j++)for(let i=0;i<n;i++){
+        const a=rings[j-1](i),b=rings[j-1](i+1),c=rings[j](i+1),d=rings[j](i);
+        if(a!==b)faces.push([a,b,c]);
+        if(c!==d)faces.push([a,c,d]);
       }
     }
     return {vertices,faces};

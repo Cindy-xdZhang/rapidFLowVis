@@ -23,7 +23,20 @@ for(const angles of [[0,0,0],[0,90,0],[38,49,27],[97,-20,182],[0,-90,-24]]){
 assert.equal(s.section(box,[0,0,2],s.axes[0],s.axes[1]),null);
 assert.equal(s.section(box,[0,0,1],s.axes[0],s.axes[1]).polygon.length,4);
 assert.equal(samples.nativeGrid({shape:[17,17,1],bounds:[box[0],box[1],[0,0]]},4).points.length,25);
-for(const k of Object.keys(m.names))m.validate(m.primitive(k));
+for(const k of Object.keys(m.names)){
+  const {vertices,faces}=m.validate(m.primitive(k)),edges=new Map();
+  for(const f of faces){
+    const [a,b,c]=f.map(i=>vertices[i]);
+    assert.ok(Math.hypot(...s.cross(s.sub(b,a),s.sub(c,a)))>1e-10,k+' has a degenerate face');
+    for(let j=0;j<3;j++){
+      const p=f[j],q=f[(j+1)%3],key=[Math.min(p,q),Math.max(p,q)].join('/');
+      const list=edges.get(key)||[];
+      list.push(Math.sign(q-p));edges.set(key,list);
+    }
+  }
+  // Closed surfaces must share each edge between two oppositely wound faces.
+  if(k!=='plane')for(const list of edges.values())assert.deepEqual(list.sort(),[-1,1],k);
+}
 const read=(str,ext)=>m.read(new TextEncoder().encode(str).buffer,ext);
 const obj='v 1 0 0\nv 0 1 0\nv 0 0 1\nv 1 1 0\nf -4 -3 -2 -1';
 assert.deepEqual(read(obj,'obj').faces,[[0,1,2],[0,2,3]]);

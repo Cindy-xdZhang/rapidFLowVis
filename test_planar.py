@@ -54,6 +54,29 @@ class PlanarTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 slice_vectors(DoubleGyre(),0,dict(p,**bad))
 
+    def test_oblique_section_removes_normal_velocity(self):
+        # Local v = (0, .8, .6). Vary the in-plane velocity in world space,
+        # and add a large normal component which must not affect the texture.
+        class Volume:
+            bounds = np.array([[0.,1.]]*3)
+            def inside(self, xyz):
+                return ((xyz>=0)&(xyz<=1)).all(axis=1)
+
+            def sample_sparse(self, i, xyz):
+                x,y,z=xyz.T
+                speed=y+2*z
+                v=np.column_stack((x,.8*speed-6,.6*speed+8))
+                v[-1]=np.nan
+                return v
+
+        args=dict(origin=[0,0,0],u=[1,0,0],v=[0,.8,.6],size=[1,1],resolution=16)
+        meta,pixels=slice_vectors(Volume(),0,args)
+        p=pixels.reshape(16,16,4)
+        np.testing.assert_allclose(p[0,0],[0,0,0,1],atol=1e-6)
+        np.testing.assert_array_equal(p[-1,-1],[0,0,0,0])
+        np.testing.assert_allclose(p[9,6,:3]*meta['peak'],[.4,1.2,np.hypot(.4,1.2)],rtol=1e-6)
+        self.assertAlmostEqual(meta['peak'],np.hypot(14/15,2),places=6)
+
     def test_local_import_and_binary_slice(self):
         host=Host(self.root,{})
         auth={'X-Task6-Editor-Token':host.token,'Content-Type':'application/x-netcdf'}
