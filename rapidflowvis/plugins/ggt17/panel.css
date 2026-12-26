@@ -1,0 +1,14 @@
+.ggt{overflow:auto;scrollbar-width:thin}
+.horizontal .ggt{display:flex;align-items:flex-start}
+.ggt .ft-section{padding:13px 14px;gap:9px}
+.ggt [data-id=radius]{width:64px;margin-left:6px}
+.ggt .ft-row{justify-content:space-between}
+.ggt [data-id=badge]{background:#edf1f5;color:#536170;font-size:11.5px;border-radius:5px;padding:3px 7px}
+.ggt [data-id=badge][data-ready=true]{background:#dbf3eb;color:#07685a}
+.ggt .ft-hint{line-height:1.55}
+.ggt [data-id=cancel],.ggt [data-id=apply]{flex-shrink:0}
+.ggt-values{width:100%;font-size:11.5px;line-height:1.8;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.ggt-values td,.ggt-values th{padding:3px 1px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.ggt-values :is(td,th):first-child{text-align:left}
+.ggt summary{cursor:pointer;color:var(--muted);font-size:12px}
+.ggt details p{margin:7px 0}

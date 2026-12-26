@@ -1,0 +1,13 @@
+{
+  "api": 1,
+  "id": "velocity-probe",
+  "title": "速度剖面采样",
+  "short": "速度剖面",
+  "group": "示例",
+  "color": "#bb5a14",
+  "description": "沿物理域中心的一条轴线采样原始速度，显示采样点及速度大小统计。",
+  "controls": [
+    {"kind": "select", "name": "axis", "label": "采样方向", "options": {"x": "X", "y": "Y", "z": "Z"}},
+    {"kind": "number", "name": "samples", "label": "采样点数", "min": 3, "max": 128, "step": 1, "value": 17}
+  ]
+}

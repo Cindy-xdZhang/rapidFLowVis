@@ -1,0 +1,94 @@
+{
+  "api": 1,
+  "id": "local-pv",
+  "group": "可微 PV",
+  "controls": [
+    {
+      "kind": "sections"
+    }
+  ],
+  "variants": [
+    {
+      "id": "pv-b-fd",
+      "method": "b-fd",
+      "short": "B_fd",
+      "title": "B_fd · 节点差分",
+      "description": "网格中心差分，分别对速度和雅可比做三线性插值。",
+      "color": "#d06435",
+      "controls": [
+        {
+          "kind": "check",
+          "name": "gradient",
+          "label": "反向求导 · 速度梯度",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "pv-b-cubic",
+      "method": "b-cubic",
+      "short": "B_cubic",
+      "title": "B_cubic · 三次网格",
+      "description": "对 Catmull–Rom 插值速度自动微分，用实特征值残差求解截面。",
+      "color": "#365cb1",
+      "controls": [
+        {
+          "kind": "check",
+          "name": "gradient",
+          "label": "反向求导 · 速度梯度",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "pv-a",
+      "method": "a",
+      "short": "A",
+      "title": "A · SIREN",
+      "description": "首层初值范围 ±7，在当前局部速度网格上拟合，再求解截面。拟合仅在内存中进行。",
+      "color": "#168970",
+      "controls": [
+        {
+          "kind": "number",
+          "name": "steps",
+          "label": "拟合步数",
+          "min": 10,
+          "max": 2500,
+          "step": 1,
+          "value": 800
+        },
+        {
+          "kind": "check",
+          "name": "gradient",
+          "label": "反向求导 · 网络参数",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "pv-a-low",
+      "method": "a-low",
+      "short": "A_low",
+      "title": "A_low · 低频 SIREN",
+      "description": "首层初值范围 ±1.5，局部拟合后在网络上求解截面。拟合仅在内存中进行。",
+      "color": "#a54986",
+      "controls": [
+        {
+          "kind": "number",
+          "name": "steps",
+          "label": "拟合步数",
+          "min": 10,
+          "max": 2500,
+          "step": 1,
+          "value": 800
+        },
+        {
+          "kind": "check",
+          "name": "gradient",
+          "label": "反向求导 · 网络参数",
+          "value": true
+        }
+      ]
+    }
+  ]
+}

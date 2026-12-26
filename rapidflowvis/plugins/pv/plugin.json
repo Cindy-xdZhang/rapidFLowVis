@@ -1,0 +1,275 @@
+{
+  "api": 1,
+  "group": "可微 PV",
+  "controls": [
+    {
+      "kind": "sections"
+    }
+  ],
+  "id": "pv",
+  "variants": [
+    {
+      "id": "pv-guarded",
+      "method": "guarded",
+      "short": "Guarded",
+      "title": "Guarded · 约束区间",
+      "description": "面内约束与失败细分，默认 4 层。",
+      "color": "#016f79",
+      "controls": [
+        {
+          "kind": "number",
+          "name": "level",
+          "label": "区间层数",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "value": 4
+        },
+        {
+          "kind": "number",
+          "name": "depth",
+          "label": "连接深度",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "value": 3
+        },
+        {
+          "kind": "check",
+          "name": "exhaustive",
+          "label": "穷举候选体素",
+          "value": false
+        },
+        {
+          "kind": "check",
+          "name": "gradient",
+          "label": "反向求导 · 速度梯度",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "pv-lift",
+      "method": "lift",
+      "short": "Lift",
+      "title": "Lift · 连续截面",
+      "description": "平面上多初值求解连续根，直接对截面交点求导。",
+      "color": "#ce5c23",
+      "controls": [
+        {
+          "kind": "number",
+          "name": "level",
+          "label": "初值圈数",
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "value": 2
+        },
+        {
+          "kind": "check",
+          "name": "gradient",
+          "label": "反向求导 · 速度梯度",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "pv-triangle",
+      "method": "triangle",
+      "short": "Triangles",
+      "title": "Triangles · 三角形",
+      "description": "三角形候选与补充初值，在三次场上校正。",
+      "color": "#6852c7",
+      "controls": [
+        {
+          "kind": "number",
+          "name": "level",
+          "label": "每边划分",
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "value": 4
+        },
+        {
+          "kind": "number",
+          "name": "depth",
+          "label": "连接深度",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "value": 3
+        },
+        {
+          "kind": "check",
+          "name": "exhaustive",
+          "label": "穷举候选体素",
+          "value": false
+        },
+        {
+          "kind": "check",
+          "name": "gradient",
+          "label": "反向求导 · 速度梯度",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "pv-interval",
+      "method": "interval",
+      "short": "Interval",
+      "title": "Interval · 基础区间",
+      "description": "Bernstein 区间排除，默认 3 层。",
+      "color": "#2467bc",
+      "controls": [
+        {
+          "kind": "number",
+          "name": "level",
+          "label": "区间层数",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "value": 3
+        },
+        {
+          "kind": "number",
+          "name": "depth",
+          "label": "连接深度",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "value": 3
+        },
+        {
+          "kind": "check",
+          "name": "exhaustive",
+          "label": "穷举候选体素",
+          "value": false
+        },
+        {
+          "kind": "check",
+          "name": "gradient",
+          "label": "反向求导 · 速度梯度",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "pv-raw-triangle",
+      "method": "raw_triangle",
+      "short": "Raw Triangles",
+      "title": "Raw Triangles · 严格三角形",
+      "description": "仅用严格叉积候选的消融版本。",
+      "color": "#987429",
+      "controls": [
+        {
+          "kind": "number",
+          "name": "level",
+          "label": "每边划分",
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "value": 4
+        },
+        {
+          "kind": "number",
+          "name": "depth",
+          "label": "连接深度",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "value": 3
+        },
+        {
+          "kind": "check",
+          "name": "exhaustive",
+          "label": "穷举候选体素",
+          "value": false
+        },
+        {
+          "kind": "check",
+          "name": "gradient",
+          "label": "反向求导 · 速度梯度",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "pv-axis",
+      "method": "axis",
+      "short": "Axis",
+      "title": "V5 Axis · 实特征轴",
+      "description": "速度与雅可比实特征轴平行，保留旋涡分支。",
+      "color": "#ab427e",
+      "controls": [
+        {
+          "kind": "select",
+          "name": "motion",
+          "label": "梯度方式",
+          "options": {
+            "section": "固定截面",
+            "normal": "法向运动",
+            "shape": "开曲线形状"
+          }
+        },
+        {
+          "kind": "check",
+          "name": "gradient",
+          "label": "反向求导 · 速度梯度",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "pv-convective",
+      "method": "convective",
+      "short": "Convective",
+      "title": "V5 Convective · 对流截面",
+      "description": "局部求解速度与对流加速度平行的位置。",
+      "color": "#148646",
+      "controls": [
+        {
+          "kind": "select",
+          "name": "motion",
+          "label": "梯度方式",
+          "options": {
+            "section": "固定截面",
+            "normal": "法向运动",
+            "shape": "开曲线形状"
+          }
+        },
+        {
+          "kind": "check",
+          "name": "gradient",
+          "label": "反向求导 · 速度梯度",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "pv-vorticity",
+      "method": "vorticity",
+      "short": "Vorticity",
+      "title": "Vorticity · 涡量截面",
+      "description": "用 v 与 curl v 构造向量场对并筛选旋涡分支。",
+      "color": "#4c6090",
+      "controls": [
+        {
+          "kind": "select",
+          "name": "motion",
+          "label": "梯度方式",
+          "options": {
+            "section": "固定截面",
+            "normal": "法向运动",
+            "shape": "开曲线形状"
+          }
+        },
+        {
+          "kind": "check",
+          "name": "gradient",
+          "label": "反向求导 · 速度梯度",
+          "value": true
+        }
+      ]
+    }
+  ]
+}

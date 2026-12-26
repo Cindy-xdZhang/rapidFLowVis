@@ -1,0 +1,36 @@
+# Copy to rapidflowvis.local.toml. Relative paths resolve next to that file.
+port = 18878
+drafts = "tmp/rapidflowvis"
+default_plugins = []
+plugin_dirs = ["examples/plugins"]
+colormaps = "assets/colorMaps"
+compute_threads = 6
+snapshot_cache_mib = 448
+derive_ivd = true
+
+# Built-in GGT17 works independently of FMT. Paths are optional.
+# ggt17_engine = "auto"  # auto, native, numpy, frozen
+# ggt17_library = "tmp/ggt17/ggt17.dll"
+# MLS uses raw velocity and computes its own IVD. No FMT archive is needed.
+# mls_engine = "auto"  # auto, native, numpy
+# mls_library = "tmp/mls_ivd/mls_ivd.dll"
+# Separate cache namespaces for every observer.
+# observer_cache = "tmp/rapidflowvis/observed"
+
+# Built-in demos include an unsteady 2D double gyre.
+# include_2d_demo = true
+# For an FMT package see coreline.example.toml. Choose a distinct drafts path.
+# fmt_root = "../FMT"
+# dataset = "data/package"
+# raw_root = "data/flowData3D"
+# fields = "data/fields"
+# ivd_roots = ["data/ivd"]
+
+# Standalone NetCDF or Amira input, one key per flow.
+# [raw_files]
+# cylinder3d = "data/flowData3D/halfcylinderRe160.nc"
+
+
+# NetCDF with 1-D x, y, time (or t) and u, v on those three dimensions.
+# [flows2d]
+# wake = "data/wake.nc"

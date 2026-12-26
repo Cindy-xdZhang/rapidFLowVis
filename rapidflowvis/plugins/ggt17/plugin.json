@@ -1,0 +1,15 @@
+{
+  "api": 1,
+  "id": "ggt17",
+  "provides": "observer",
+  "observerInventory": true,
+  "defaultObserver": true,
+  "legacyRadius": true,
+  "title": "GGT17 · 最优参考系",
+  "short": "GGT17",
+  "group": "参考系",
+  "color": "#00786c",
+  "description": "按原始时序独立求解每帧的参考系 u 与瞬时相对速度 v−u，支持补算缺帧、单点核对和整帧导出。",
+  "module": "plugin.js",
+  "assets": ["plugin.js", "panel.html", "panel.css"]
+}

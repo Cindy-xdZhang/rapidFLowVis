@@ -1,0 +1,7 @@
+{
+  "api": 1,
+  "id": "guarded-preview",
+  "provider": "pv-guarded",
+  "title": "Guarded · 五截面预览",
+  "defaults": {"count": 5, "radius": 3, "level": 3, "depth": 2, "gradient": false}
+}

@@ -1,0 +1,52 @@
+<div class="mls">
+  <section class="ft-section">
+    <div class="ft-title"><strong>IVD 引导的移动最小二乘</strong><span data-id="badge">检查中</span></div>
+    <div class="ft-hint" data-id="info"></div>
+    <div class="ft-pair">
+      <label>最大半径 · 网格点<input data-id="radius" type="number" min="1" max="15" step="1" required></label>
+      <label>每点采样上限<select data-id="samples">
+        <option>33</option><option>65</option><option>129</option><option>257</option><option>513</option><option>1025</option>
+        <option value="0">完整邻域</option>
+      </select></label>
+      <label title="0 表示整个邻域等权">权重衰减 λw<input data-id="weight" type="number" min="0" max="100000000" step="any" required></label>
+      <label title="0 时只用空间距离">IVD 增益<input data-id="gain" type="number" min="0" max="100000000" step="any" required></label>
+    </div>
+    <label class="mls-check"><input data-id="normalize" type="checkbox"> 按网格半径与本帧 IVD 跨度归一化</label>
+    <details>
+      <summary>正则化与采样序列</summary>
+      <div class="ft-pair">
+        <label>正则项 λT<input data-id="ridge" type="number" min="0" max="100000000" step="any" required></label>
+        <label>随机种子<input data-id="seed" type="number" min="0" max="2147483647" step="1" required></label>
+      </div>
+      <p class="ft-hint">中心点固定，其余位置成对无放回抽样。增大样本量会保留先前的样本。增益为 0 时只看空间距离，λw 为 0 时使用等权。</p>
+    </details>
+    <div class="ft-row"><span class="ft-hint" data-id="budget"></span><button data-id="reset">恢复默认</button></div>
+    <div class="ft-pair">
+      <button data-id="apply" class="primary" title="使用这组参考系的 u 或 v−u，保留固定的图层">设为活动场</button>
+      <button data-id="relative" title="应用参数，并将曲线的速度源切换为相对速度">用 v−u 积分 ↗</button>
+    </div>
+    <div class="ft-hint" data-id="active"></div>
+  </section>
+  <section class="ft-section">
+    <div class="ft-title"><strong>局部邻域</strong><button data-id="probe">检查域中心</button></div>
+    <div class="ft-hint" data-id="point">检查最近种子对应的网格点，并与完整邻域求解比较。</div>
+    <div data-id="result" hidden>
+      <div class="mls-row"><span>仅空间</span><progress data-id="spatial"></progress><output data-id="nSpatial"></output></div>
+      <div class="mls-row"><span>加 IVD</span><progress data-id="effective"></progress><output data-id="nEffective"></output></div>
+      <div class="ft-hint" data-id="support"></div>
+      <div class="mls-warning" data-id="warning" role="status" hidden></div>
+      <table><thead><tr><th>向量</th><th>X</th><th>Y</th><th>Z</th></tr></thead><tbody data-id="values"></tbody></table>
+      <div class="ft-hint" data-id="difference"></div>
+    </div>
+    <details><summary>如何理解邻域大小</summary>
+      <p class="ft-hint">从中心到各点沿直线采样。穿越 IVD 脊会增加路径长度，降低该点的权重。条形图表示完整邻域的有效点数 (Σw)² / Σw²。它衡量权重集中程度，不是粒子追踪计数。</p>
+      <p class="ft-hint">归一化使用半径乘最小网格间距，以及本帧 IVD 的 P95 − P5。关闭后使用原始物理量。</p>
+    </details>
+  </section>
+  <section class="ft-section">
+    <div class="ft-title"><strong>整帧派生场</strong><button data-id="run">求解本帧</button></div>
+    <div class="ft-hint" data-id="timing">箭头与局部 PV 按需计算。积分会补算整帧。</div>
+    <div class="ft-pair"><button data-id="saveW">导出 v−u</button><button data-id="saveU">导出 u</button></div>
+    <div class="ft-row"><div data-id="msg" role="status" class="ft-hint"></div><button data-id="cancel" hidden>停止等待</button></div>
+  </section>
+</div>

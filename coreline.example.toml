@@ -1,0 +1,25 @@
+# Python 3.11+ | Copy to coreline.local.toml. Paths are relative to that file.
+fmt_root = "../FMT"
+dataset = "data/package"
+# Optional separate directory containing <flow>/frame_NNN/{relative_velocity.npy,coordinates.npz}
+# fields = "data/fields"
+# drafts = "tmp/coreline_demo"
+port = 18873
+# acceleration = true  # Numba CPU kernels, VTK SMP, optional h5py memory mapping
+# compute_threads = 6
+# snapshot_cache_mib = 448  # shared raw and relative snapshots, not a total RAM limit
+# ivd_roots = ["data/ivd"]  # <flow>/frame_NNN/ivd.npy or frame_NNNN/ivd.npy
+# vtk_root = "data/preserved_dataset_records"  # <flow>/frame_NNN/vtk_stripped.vtp and audit JSON files
+# ivd_history_roots = ["data/ivd_labels"]  # Optional read-only legacy draft.json stores
+raw_root = "data/flowData3D"
+colormaps = "assets/colorMaps"
+# Built-in GGT17. See rapidflowvis/plugins/ggt17/README.md.
+# ggt17_engine = "auto"  # auto, native, numpy, frozen
+# ggt17_library = "tmp/ggt17/ggt17.dll"
+# Optional legacy FMT library for centered snapshots only.
+# observer_library = "data/package/tools/bin/reference.dll"
+# observer_sha256 = "replace-with-sha256-of-your-build"
+# observer_cache = "tmp/coreline_demo/observed"
+# Optional overrides, paths relative to the TOML file
+# [raw_files]
+# cylinder3d = "data/flowData3D/halfcylinderRe160.nc"

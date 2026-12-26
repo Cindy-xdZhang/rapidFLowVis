@@ -1,0 +1,15 @@
+{
+  "api": 1,
+  "id": "mls-ivd",
+  "provides": "observer",
+  "observerInventory": true,
+  "title": "MLS · IVD 自适应参考系",
+  "short": "MLS · IVD",
+  "group": "参考系",
+  "color": "#086d84",
+  "description": "用 IVD 引导三维邻域权重，估计瞬时参考系 u 和相对速度 v−u。可对比抽样与完整邻域的局部解。",
+  "observerDefaults": {"radius":3,"samples":0,"seed":17,"weight":1,"gain":1,"ridge":0.001,"normalize":true},
+  "previewBudgets": [33,129,513],
+  "module": "plugin.js",
+  "assets": ["plugin.js","panel.html","panel.css"]
+}

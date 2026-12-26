@@ -1,0 +1,43 @@
+<div class="ggt">
+  <section class="ft-section">
+    <div class="ft-title"><strong>瞬时参考系</strong><span data-id="badge">检查中</span></div>
+    <div class="ft-hint" data-id="meta"></div>
+    <div class="ft-row">
+      <label>邻域半径 <input data-id="radius" type="number" min="1" max="32" value="11" step="1" title="NeighborhoodU，单位为网格点"></label>
+      <button data-id="reset">默认 11</button>
+    </div>
+    <div class="ft-hint" data-id="info"></div>
+    <div class="ft-pair">
+      <button class="primary" data-id="run">求解本帧</button>
+      <button data-id="batch">补齐本流场</button>
+    </div>
+    <div class="ft-hint" data-id="batchHelp"></div>
+    <div class="ft-row">
+      <div data-id="msg" class="ft-hint" role="status"></div>
+      <button data-id="cancel" hidden>停止等待</button>
+    </div>
+    <div class="ft-row">
+      <div class="ft-hint" data-id="active"></div>
+      <button data-id="apply" title="使用这组参考系的 u 或 v−u，保留固定的图层">设为活动场</button>
+    </div>
+    <div class="ft-pair">
+      <button data-id="relative" title="更新活动场并让积分跟随">用 v−u 积分</button>
+      <button data-id="observer" title="更新活动场并让积分跟随">用 u 积分</button>
+    </div>
+  </section>
+  <section class="ft-section">
+    <div class="ft-title"><strong>局部取样</strong><span data-id="mode" class="ft-hint">域中心</span></div>
+    <div class="ft-hint" data-id="xyz">播种后使用最后一个种子的位置。</div>
+    <table aria-label="速度分量" class="ggt-values">
+      <thead><tr><th>场</th><th>X</th><th>Y</th><th>Z</th><th>模长</th></tr></thead>
+      <tbody data-id="probe"></tbody>
+    </table>
+    <div class="ft-pair"><button data-id="saveW">导出 v−u</button><button data-id="saveU">导出 u</button></div>
+    <div class="ft-hint">整帧 .npy · float32 · [Z, Y, X, 3]</div>
+    <details>
+      <summary>GGT17 求解说明</summary>
+      <p class="ft-hint">在每个网格点的邻域拟合局部刚体运动和独立的时间导数，最小化参考系中的非定常性。v−u 表示当前时刻、原坐标网格上的相对速度。多帧迹线使用快照插值，未执行随动坐标变换。</p>
+      <p class="ft-hint">只写派生缓存。半径 11 可复用原数据集已验证的结果。改变半径后，点击「设为活动场」保留旧半径并切换到新配置。</p>
+    </details>
+  </section>
+</div>

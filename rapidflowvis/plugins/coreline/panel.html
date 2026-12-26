@@ -1,0 +1,92 @@
+<section id="annotations" class="tool-content">
+      <div class="subtabs ft-mode">
+        <button data-panel="corePanel" aria-pressed="true">核线</button>
+        <button data-panel="ivdPanel" aria-pressed="false">IVD</button>
+        <button data-panel="historyPanel" aria-pressed="false">修改记录</button>
+      </div>
+      <div id="corePanel">
+        <div id="inspectBar" class="ft-section">
+  <div class="ft-title"><strong>核线来源</strong><label><input type="checkbox" id="showCores" checked>显示标注</label></div>
+  <div class="inspect-line">
+    <select aria-label="核线来源" id="coreMode">
+      <option value="labels">当前标注</option>
+      <option value="vtk">VTK 原始</option>
+      <option value="both">叠加对比</option>
+    </select>
+    <span id="rawCounts"></span>
+    <button id="rawFocus" hidden>聚焦原始段</button>
+  </div>
+  <div id="rawDetail" hidden></div>
+</div>
+        <div class="ft-section">
+          <div class="ft-title"><strong>本帧核线</strong><button id="allCores">显示全部核线</button></div>
+          <div class="core-table"><table><thead><tr><th>ID</th><th>弧长 / h</th><th>物理弧长</th><th>顶点数</th></tr></thead><tbody id="coreRows"></tbody></table></div>
+          <div id="coreSelection" class="ft-hint">点击核线或表格选中</div>
+          <div class="ft-row"><span id="editSelection"></span><button id="focusCore" disabled>聚焦</button><button id="deleteCore" class="danger" disabled>删除所选核线</button></div>
+          <div class="ft-row merge"><label>核线 A<input id="mergeFirst" aria-label="核线 A 序号" type="number" min="0" placeholder="ID"></label><label>核线 B<input id="mergeSecond" aria-label="核线 B 序号" type="number" min="0" placeholder="ID"></label><button id="mergeCores" disabled>合并两条</button></div>
+          <div id="mergeInfo" role="status" class="ft-hint"></div>
+          <details><summary>新增核线 / 修改顶点</summary>
+            <p class="ft-hint">每行一个物理坐标 x y z，至少两行。</p>
+            <textarea id="coreCoordinates" aria-label="核线顶点坐标" rows="5" placeholder="x y z&#10;x y z"></textarea>
+            <div class="ft-row"><button id="loadCoreCoordinates">载入所选</button><button id="replaceCoreCoordinates">替换顶点</button><button id="addCoreCoordinates" class="primary">新增核线</button></div>
+          </details>
+          <div class="ft-row"><button id="undoEdit" disabled>撤销此帧上一步</button><button id="resetEdits" disabled>恢复自动标签</button></div>
+          <span class="ft-hint" id="editState"></span>
+        </div>
+          <div class="ft-section" id="pvPanel">
+    <div class="ft-title"><strong>局部核线 · PV</strong><span class="pv-sample"></span></div>
+    <button id="goSeeds">转到交互播种</button>
+    <select id="pvSeed" aria-label="追踪种子"></select>
+    <div class="ft-pair">
+      <label>追踪向量场<select id="pvSource"></select></label>
+      <label>搜索半径 (h)<input id="pvRadius" type="number" value="4" min="0.1" max="16" step="0.1"></label>
+    </div>
+    <details><summary>追踪参数 · 双向预测校正</summary>
+      <div class="ft-pair">
+        <label>单向长度 (h)<input id="pvExtent" type="number" min="1" max="400" value="80"></label>
+        <label>步长 (h)<input id="pvStep" type="number" min="0.1" max="1" step="0.1" value="0.4"></label>
+      </div>
+      <p class="ft-hint">追踪满足旋转判据的 w ∥ (∇w)w。h 为所选速度网格的最小间距。仅用于当前帧。</p>
+    </details>
+    <button id="pvRun" class="primary" disabled>在种子附近追踪核线</button>
+    <div id="pvInfo" class="ft-hint" role="status"></div>
+    <div class="ft-row" id="pvActions" hidden>
+      <button id="pvAdd" class="primary">加入标注草稿</button>
+      <button id="pvFocus">聚焦候选</button>
+      <button id="pvDiscard">放弃预览</button>
+    </div>
+  </div>
+
+        <div class="ft-section">
+          <div class="ft-title"><strong>检查备注</strong><label><input id="reviewed" type="checkbox">此帧已检查</label></div>
+          <textarea id="reviewNote" rows="3" aria-label="此帧检查备注" placeholder="备注保存在当前浏览器中"></textarea>
+          <button id="exportNotes">导出全部检查备注</button>
+          <details><summary>数据规则</summary><p id="geometryText"></p><p id="provenance"></p></details>
+        </div>
+      </div>
+      <div id="ivdPanel" hidden>
+        <div class="ft-section">
+          <div class="ft-title"><strong>IVD 阈值标注</strong><span class="small-tag">仅本帧</span></div>
+          <div id="ivdCurrent" class="readout"></div>
+          <div class="ft-pair">
+            <label>阈值方式<select id="labelMode"><option value="absolute">绝对值</option><option value="percentile">百分位数</option></select></label>
+            <label>标注值<input id="labelValue" type="number" min="0" step="any"></label>
+          </div>
+          <div class="ft-row"><button id="labelPreview">预览标注值</button><button id="usePreview">填入等值面预览值</button></div>
+          <button id="ivdSave" class="primary">保存本帧 IVD 草稿</button>
+          <div class="ft-row"><button id="ivdUndo">撤销 IVD 上一步</button><button id="ivdReset">恢复数据包阈值</button></div>
+          <div id="labelSurface" class="ft-hint"></div><div id="labelResult" class="ft-hint" role="status"></div>
+          <p class="ft-hint">草稿独立保存在本机。保存不会发布标签，也不会修改速度场或核线。</p>
+        </div>
+      </div>
+      <div id="historyPanel" hidden>
+        <div class="ft-section">
+          <div class="ft-title"><strong>当前生效的标注</strong></div>
+          <div id="editHistory" class="history-active"></div><div id="activeIVD"></div>
+        </div>
+        <div class="ft-section">
+          <div class="ft-title"><strong>修改记录</strong><select id="historyScope" aria-label="记录范围"><option value="frame">当前帧</option><option value="flow">当前流场</option></select></div>
+          <div id="historyLog"></div>
+        </div>
+      </div>
+    </section>

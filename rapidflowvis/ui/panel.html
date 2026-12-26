@@ -1,0 +1,229 @@
+<section id="flowTools" class="tool-content" aria-label="流场可视化">
+  <div class="view-note"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>仅预览 · 不改动流场或标注</div>
+  <div class="ft-section" id="licSection">
+    <div class="ft-title"><strong>流线卷积 <span class="ft-hint">LIC</span></strong><label><input id="licShow" type="checkbox"> 显示纹理</label></div>
+    <div class="section-body" id="cutControls">
+      <div class="inspect-line">
+        <label>播种平面 <select id="seedPlane">
+          <option value="off">关闭</option>
+          <option value="2">XY · 移动 Z</option>
+          <option value="1">XZ · 移动 Y</option>
+          <option value="0">YZ · 移动 X</option>
+        </select></label>
+        <span id="planeHint">开启后左键点击平面播种</span>
+        <div id="planeControls" hidden>
+          <input id="planeSlider" aria-label="平面位置" type="range" min="0" max="1000" value="500">
+          <label><span id="planeName">Z</span> <input id="planeValue" type="number" step="any" aria-label="平面物理坐标"></label>
+          <button id="planeSnap" title="将平面移动到选中的种子位置">过种子</button>
+          <button id="planeFace">正视</button>
+        </div>
+      </div>
+      <div id="cutTransform" hidden class="section-body">
+        <div class="ft-row ft-mode" aria-label="平面手柄">
+          <button data-cut="none" aria-pressed="true">拾取</button>
+          <button data-cut="rotate">旋转手柄</button>
+          <button data-cut="move">平移手柄</button>
+          <button id="cutReset">复位</button>
+        </div>
+        <div class="triple" id="cutAngles"><span>旋转 °</span></div>
+      </div>
+    </div>
+    <div class="section-body" id="licOptions" hidden>
+      <label class="glyph-line">向量场<select id="licSource" style="flex:1"></select></label>
+      <div class="ft-pair">
+        <select id="licMethod" aria-label="LIC 积分方法"><option value="rk4">RK4</option><option value="euler">Euler</option></select>
+        <select id="licColor" aria-label="LIC 着色"><option value="gray">灰度纹理</option><option value="speed">面内速度大小</option></select>
+      </div>
+      <label class="ft-slider">单向步数<input id="licSteps" type="range" min="2" max="42" value="14"><output id="licStepsOut"></output></label>
+      <label class="ft-slider">步长 / px<input id="licStep" type="range" min=".3" max="2" step=".1" value=".9"><output id="licStepOut"></output></label>
+      <label class="ft-slider">对比度<input id="licContrast" type="range" min=".3" max="3" step=".1" value="1.4"><output id="licContrastOut"></output></label>
+      <label class="ft-slider">不透明度<input id="licAlpha" type="range" min="5" max="100" value="95"><output id="licAlphaOut"></output></label>
+      <div class="ft-row">
+        <label>纹理长边 <select id="licPixels"><option>256</option><option selected>512</option><option>768</option><option>1024</option></select></label>
+        <button id="licNoise">换噪声</button><input id="licSeed" type="hidden" value="1">
+        <button id="licRetry" hidden>重试</button>
+      </div>
+    </div>
+    <div id="licStatus" role="status" class="ft-hint"></div>
+  </div>
+  <div class="ft-section" id="ivdSection">
+    <div class="ft-title"><strong>IVD 等值面</strong><label><input id="showIvd" type="checkbox" checked> 显示</label></div>
+    <div class="ft-row iso-params">
+      <select id="ivdMode" aria-label="预览阈值方式"><option value="percentile">百分位数</option><option value="absolute">绝对值</option></select>
+      <input id="ivdValue" type="number" aria-label="预览阈值" min="0" step="any" value="95">
+      <button id="ivdPreview">预览</button>
+      <button id="ivdReload" title="预览本帧当前标注阈值">用标注值</button>
+    </div>
+    <label class="ft-slider">不透明度<input id="ivdOpacity" type="range" min="0" max="100" value="22"><output id="isoAlpha">22%</output></label>
+    <div id="ivdStatus" role="status" class="ft-hint"></div>
+  </div>
+  <div class="ft-section" id="observerSection" hidden>
+    <div class="ft-title"><strong>参考系求解器</strong><button id="manageFields">管理向量场 ↗</button></div>
+    <div class="ft-row">
+      <select id="observerMethod" aria-label="打开参考系求解器" style="flex:1"></select>
+      <button id="goObserver">打开插件 ↗</button>
+    </div>
+  </div>
+  <div class="ft-section" id="glyphSection">
+    <div class="ft-title">
+      <strong>矢量箭头 <span class="ft-hint">Vector Glyphs</span></strong>
+      <label><input id="showGlyphs" type="checkbox"> 显示</label>
+    </div>
+    <div class="section-body" id="glyphControls" hidden>
+      <label class="glyph-line">向量场<select id="glyphSource"></select></label>
+      <div class="glyph-sampling section-body">
+        <div class="ft-title">
+          <label>取样位置 <select id="glyphMode">
+            <option value="slice">二维切片</option>
+            <option value="volume">三维空间</option>
+            <option value="native">原生网格</option>
+            <option value="seeds">交互种子</option>
+            <option value="curves">沿交互曲线</option>
+            <option value="domain">沿全域曲线</option>
+            <option value="core">沿标注核线</option>
+          </select></label>
+          <output id="glyphTotal" aria-live="polite">64 点</output>
+        </div>
+        <div class="ft-row ft-mode" id="glyphPatterns" role="group" aria-label="采样分布">
+          <input id="glyphPattern" type="hidden" value="grid">
+          <button data-sampling="grid" aria-pressed="true">规则网格</button>
+          <button data-sampling="random" aria-pressed="false">随机</button>
+          <button data-sampling="halton" aria-pressed="false" title="低差异序列，减少随机聚集">Halton</button>
+        </div>
+        <div id="glyphPosition" class="glyph-line">
+          <select id="glyphAxis" aria-label="切片平面或分层方向">
+            <option value="2">XY</option><option value="1">XZ</option><option value="0">YZ</option>
+          </select>
+          <input id="glyphSlice" type="range" min="0" max="100" step="any" value="50" aria-label="切片位置">
+          <label id="glyphCoordinate"><span id="glyphAxisName">Z</span><input id="glyphCoord" aria-label="切片物理坐标" type="number" step="any"></label>
+          <button id="glyphFace" title="正视当前切片">正视</button>
+          <span id="glyphDepth" class="ft-hint" hidden></span>
+        </div>
+        <label id="glyphLinkRow" hidden><input id="glyphLink" type="checkbox">与交互播种平面同步</label>
+        <div class="glyph-line" id="glyphQuantity">
+          <span id="glyphQuantityName">每轴点数</span>
+          <input type="range" id="glyphRate" min="1" max="89" step="1" value="8" aria-labelledby="glyphQuantityName">
+          <input type="number" id="glyphDensity" min="1" max="89" step="1" value="8" aria-label="规则网格每轴点数">
+          <input type="number" id="glyphCount" min="1" max="8000" step="1" value="64" aria-label="总采样数" hidden>
+          <input type="number" id="glyphSkip" min="1" step="1" value="8" aria-label="原生网格步距" hidden>
+          <input type="number" id="glyphStride" min="1" max="100000" step="1" value="8" aria-label="沿线顶点步距" hidden>
+        </div>
+        <div class="ft-title" id="glyphRegular">
+          <label title="根据长宽比调整短边的点数"><input type="checkbox" id="glyphAspect">按物理比例</label>
+          <output id="glyphLayout" class="ft-hint"></output>
+        </div>
+        <div class="ft-title" id="glyphShuffle" hidden>
+          <input id="glyphBatch" type="hidden" value="0">
+          <button id="glyphPrev">上一批</button><span id="glyphBatchLabel"></span>
+          <button id="glyphNext">换一批</button>
+        </div>
+        <label id="glyphStrata" hidden><input id="glyphStratified" type="checkbox" checked>九层随机播种</label>
+        <label id="glyphFocusRow" hidden><input id="glyphFocus" type="checkbox" checked>仅在局部视图内取样</label>
+        <div id="glyphHint" class="ft-hint" hidden></div>
+        <button id="glyphAutoSkip" hidden></button>
+        <div class="ft-row" id="glyphTransfer">
+          <button id="glyphIntegrate" class="primary" title="用这批坐标和下方积分设置生成全域曲线，保留交互种子">用这批点积分</button>
+          <button id="glyphAppend">追加种子</button>
+          <button id="glyphReplace">替换种子</button>
+        </div>
+        <div id="glyphTransferNote" class="ft-hint" role="status" hidden></div>
+      </div>
+      <div class="glyph-line">
+        <label for="glyphMapping">箭长映射</label>
+        <select id="glyphMapping">
+          <option value="p90">P90 截断</option>
+          <option value="linear">线性</option>
+          <option value="unit">仅方向</option>
+        </select>
+        <button id="glyphStyle">视觉映射 ↗</button>
+      </div>
+      <label class="ft-slider">箭长倍率<input id="glyphScale" type="range" min="0.1" max="4" step="0.1" value="1"><output id="glyphScaleOut" for="glyphScale">1×</output></label>
+      <label class="ft-slider">箭头大小<input id="glyphHead" type="range" min="0.4" max="2" step="0.1" value="1"><output id="glyphHeadOut" for="glyphHead">1×</output></label>
+      <div class="ft-row"><div id="glyphStatus" class="ft-hint" role="status"></div><button id="glyphRetry" hidden>重试</button></div>
+    </div>
+  </div>
+  <div class="ft-section">
+    <div class="ft-title"><strong>播种方式</strong><button id="goPV" title="切换到标注区的局部核线追踪">局部核线 ↗</button></div>
+    <div class="ft-row ft-mode">
+      <button id="seedInteractive" aria-pressed="true">交互播种</button>
+      <button id="seedDomain" aria-pressed="false">全域播种</button>
+    </div>
+  <div id="interactiveSeeds" class="section-body">
+    <div class="ft-title"><strong>本帧种子</strong><span id="seedCount">0 / 64</span></div>
+    <div class="ft-hint" id="seedHint">右键点核线或等值面播种，左键选核线。<br>按住 Shift 右键只拾取等值面。</div>
+<div id="seedBatch" hidden>
+      <div class="ft-pair">
+        <label>种子数<input id="batchSize" type="number" min="1" max="64" step="1" value="12"></label>
+        <label>邻域半径 (h)<input id="batchRadius" type="number" min="0" max="50" step="0.5" value="2"></label>
+      </div>
+      <button id="seedCore" class="primary" title="按弧长取样，交替放在线上和法平面圆周上。半径为 0 时全部在线上。">沿核线播种</button>
+    </div>
+    <div class="ft-row ft-actions"><label><input type="checkbox" id="seedVisible" checked> 种子球</label><button id="seedUndo">撤销上一粒</button><button id="seedClear">清空</button></div>
+    <div id="seedXYZ" class="ft-readout" aria-live="polite">等待拾取</div>
+  </div>
+
+    <div id="domainSeeds" class="section-body" hidden>
+      <div class="ft-row domain-head">
+        <label id="domainCount">播种数量 <select id="lineCount"><option>400</option><option>800</option><option selected>1800</option><option>4000</option><option>8000</option></select></label>
+        <strong id="domainCaptured" hidden></strong>
+        <label><input id="showDomain" type="checkbox" checked> 显示全域曲线</label>
+      </div>
+      <div class="ft-row batch" id="domainBatch"><button id="prevBatch" disabled>上一批</button><span id="batchNumber">第 1 批</span><button id="nextBatch">换一批</button></div>
+      <div class="ft-hint" id="domainHint">均匀覆盖物理域，使用下方积分设置。换批将生成一组新位置。</div>
+      <div class="ft-title" id="domainFixed" hidden>
+        <span class="ft-hint">重新积分沿用这批坐标。</span>
+        <button id="domainReset">改用全域均匀播种</button>
+      </div>
+      <button id="generateStreams" class="primary">按当前长度生成</button>
+      <progress id="domainProgress" hidden></progress>
+      <div id="domainStatus" class="ft-hint" role="status"></div>
+    </div>
+  </div>
+  <div class="ft-section">
+    <div class="ft-title"><strong>积分设置</strong><label><input type="checkbox" id="curveVisible" checked> 显示交互曲线</label></div>
+    <div class="ft-row ft-mode" role="group" aria-label="积分类型">
+      <button id="modeStream" aria-pressed="true">流线 Streamline</button>
+      <button id="modePath" aria-pressed="false">迹线 Pathline</button>
+    </div>
+    <div class="ft-pair">
+      <label>积分向量场<select id="curveSource"></select></label>
+      <label>积分方法<select id="curveMethod">
+        <option value="rk45" selected>RK45 自适应</option>
+        <option value="rk4">RK4 固定</option>
+        <option value="rk5">RK5 固定</option>
+      </select></label>
+    </div>
+    <div class="ft-pair">
+      <label>方向<select id="flowDirection"><option value="both">双向</option><option value="forward">正向</option><option value="backward">反向</option></select></label>
+      <label title="双向时两侧各分配一半长度，迹线还受时间跨度限制">总弧长上限<input type="number" id="curveLength" min="0.000001" step="any" value="1"></label>
+      <label><span id="stepTitle">最大弧长步长</span><input type="number" id="curveStep" min="0.00000001" max="10000" step="any" placeholder="自动"></label>
+      <label id="intervalLabel" hidden>每向时间间隔数<input type="number" id="curveIntervals" min="1" max="16" step="1" value="3"></label>
+    </div>
+    <div class="ft-hint" id="curveHelp"></div>
+    <div id="flowResult" class="ft-hint" role="status"></div>
+  </div>
+  <div class="ft-section">
+    <div class="ft-title"><strong>视觉映射</strong><button id="styleReset">还原本层</button></div>
+    <select id="styleEntity" aria-label="实体"><option value="curves">交互曲线</option><option value="domain">全域曲线</option><option value="glyphs">矢量箭头</option><option value="core">核线</option><option value="surface">IVD 等值面</option><option value="seeds">种子球</option></select>
+    <div class="ft-row">
+      <select id="styleAttr" aria-label="颜色映射属性">
+        <option value="solid">单色</option>
+        <option value="speed">速度大小 |v|</option>
+        <option value="u">速度分量 X</option><option value="v">速度分量 Y</option><option value="w">速度分量 Z</option>
+        <option value="x">位置 X</option><option value="y">位置 Y</option><option value="z">位置 Z</option>
+        <option value="time">物理时间 t</option>
+      </select>
+      <input aria-label="单色" id="styleColor" type="color">
+      <select id="stylePalette" aria-label="色表" hidden></select>
+    </div>
+    <div id="scaleInfo" hidden>
+      <div id="colorRamp"></div><div class="ft-row ft-scale"><span id="scaleLo"></span><span id="scaleHi"></span></div>
+      <details><summary>映射范围 · 默认取本层极值</summary>
+        <div class="ft-pair"><input id="rangeLo" type="number" aria-label="下限" step="any" placeholder="自动下限"><input id="rangeHi" aria-label="上限" type="number" step="any" placeholder="自动上限"></div>
+      </details>
+    </div>
+    <label id="sizeRow" class="ft-slider"><span id="sizeName">线宽</span><input type="range" id="styleWidth" min="1" max="18" step="1"><output id="sizeOut"></output></label>
+    <label class="ft-slider">不透明度<input type="range" id="styleAlpha" min="0" max="100"><output id="alphaOut"></output></label>
+    <div id="mapStatus" class="ft-hint" role="status"></div>
+  </div>
+</section>

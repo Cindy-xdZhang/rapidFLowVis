@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RapidFlowVis · 流场工作台</title>
+  <link rel="stylesheet" href="/panel.css">
+  <link rel="stylesheet" href="/desktop.css">
+</head>
+<body>
+<header id="menubar">
+  <div class="wordmark"><svg viewBox="0 0 36 30" width="35" height="30" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M2 21h7c9 0 8-16 18-16h6M2 15h5c6 0 8-10 13-10M11 27c13 0 10-15 20-15h2"/><circle cx="5" cy="27" r="1.7" fill="#ffc76e" stroke="none"/></svg>Rapid<span>Flow</span>Vis</div>
+  <nav id="menus" aria-label="主菜单"></nav>
+  <div class="push"></div>
+  <button id="saveLayout" title="保存工作区 (Ctrl+S)"><svg class="icon" viewBox="0 0 24 24"><path d="M4 3h12l4 4v14H4zM8 3v6h8V3M8 21v-7h8v7"/></svg>保存工作区</button>
+  <button id="importPlugin"><span>＋</span> 导入插件</button>
+</header>
+<div id="desktop">
+  <div id="dock-top" class="dock horizontal" data-side="top"></div>
+  <div id="dock-left" class="dock" data-side="left"></div>
+  <div id="dock-right" class="dock" data-side="right"></div>
+  <div id="dock-bottom" class="dock horizontal" data-side="bottom"></div>
+  <div id="snap" hidden></div>
+  <main id="viewport">
+    <div class="title-row"><h1 id="frameTitle">正在加载流场…</h1><span id="frameNumber"></span>
+      <label class="active-field"><span>活动场</span><select id="activeField" aria-label="活动向量场"></select></label>
+    </div>
+    <div id="frameSubtitle"></div>
+    <div id="status" role="status" class="status busy">读取数据中…</div>
+    <section class="card scene" aria-label="三维场景">
+      <div class="card-head">
+        <div class="camera-buttons" role="group" aria-label="视角"><button data-camera="oblique" class="active">斜视</button><button data-camera="xy">XY</button><button data-camera="xz">XZ</button><button data-camera="yz">YZ</button></div>
+        <button id="showObjects">几何对象</button><button id="resetDomain">重置完整域</button>
+        <button id="saveImage" title="导出 PNG 图片"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>保存图片</button>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div id="plot" class="plot" aria-label="物理域核线与流线三维视图"></div>
+      <div class="plot-footer"><span id="viewScope"></span><span id="boundsText"></span></div>
+    </section>
+  </main>
+</div>
+<footer id="statusbar"><span id="connection">本地服务</span><span id="datasetBadge"></span><span id="seedStat"></span><span id="notice" role="status"></span><button id="pluginCount"></button></footer>
+<div id="staging" hidden>
+  <aside id="sources" aria-label="流场数据来源">
+    <div class="source-head">
+      <h2><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>流场数据</h2>
+      <label class="control">流场<select id="flow" aria-label="流场"></select></label>
+      <button id="openPlanar" title="临时导入二维时变 NetCDF，文件保留在本机">＋ 导入二维 NetCDF</button>
+      <input type="file" id="planarFile" accept=".nc,.nc4,.cdf" hidden>
+      <label class="control">数据划分<select id="split" aria-label="数据划分"><option value="all">全部帧</option><option value="train">仅训练</option><option value="test">仅测试</option><option value="unused">未划分</option></select></label>
+    </div>
+    <section id="fieldShelf" aria-label="向量场管理">
+      <div class="field-heading"><strong>向量场</strong><span id="fieldCount"></span>
+        <button id="newObserver" title="打开参考系插件，添加一组 u 和 v−u">＋ 参考系</button>
+      </div>
+      <div id="vectorFieldList" aria-label="运行时向量场"></div>
+    </section>
+    <div class="frame-nav"><strong>时间帧</strong><button id="playFrames" title="播放/暂停时间序列">▶</button><span id="framePosition"></span><button id="prevFrame" aria-label="上一帧" title="上一帧（←）">‹</button><button id="nextFrame" aria-label="下一帧" title="下一帧（→）">›</button></div>
+    <div id="frameList" class="frame-list" aria-label="时间帧列表"></div>
+    <div class="source-end"><div id="reviewProgress"></div><span>← / → 切换时间帧</span></div>
+  </aside>
+  <section id="objects" class="tool-content" aria-label="通用几何管理">
+    <div class="ft-section">
+      <div class="ft-title"><strong>几何对象</strong><span id="objectCount"></span></div>
+      <div class="ft-row">
+        <select id="shapeType" aria-label="基础形状"></select>
+        <button id="addShape" class="primary">＋ 创建</button><button id="importMesh">导入网格…</button>
+        <input type="file" id="meshFile" accept=".obj,.stl,.json" multiple hidden>
+      </div>
+      <div class="ft-hint">OBJ、STL 或三角网格 JSON · 仅保存在本地工作区</div>
+      <div class="ft-row"><input id="objectSearch" type="search" placeholder="搜索名称、分组或形状"><button id="addGroup">＋ 新建组</button></div>
+      <div id="objectTree"></div>
+      <div class="ft-hint" id="objectStatus" role="status">在列表或视图中选择对象。</div>
+    </div>
+    <div class="ft-section" id="objectEdit" hidden>
+      <div class="ft-row"><input id="objectName" type="text" maxlength="72" aria-label="对象名称"><button id="duplicateObject">复制</button><button id="removeObject" class="danger">删除</button></div>
+      <label class="glyph-line" id="objectGroupRow">分组<select id="objectGroup"></select></label>
+      <div class="ft-row ft-mode">
+        <button data-handle="move">平移</button><button data-handle="rotate">旋转</button><button data-handle="scale">缩放</button><button data-handle="none">隐藏手柄</button>
+      </div>
+      <div id="objectTransforms" class="section-body"></div>
+      <div class="ft-row"><label>颜色 <input type="color" id="objectColor"></label>
+        <label class="ft-slider" style="flex:1">不透明度<input id="objectAlpha" type="range" min="0" max="100"><output id="objectAlphaOut"></output></label>
+      </div>
+      <div class="ft-row"><button id="fitObject">移入流场</button><button id="resetObject">重置变换</button><button id="exportObject">导出网格</button></div>
+      <div id="objectInfo" class="ft-hint"></div>
+    </div>
+  </section>
+    <!-- visual-controls -->
+</div>
+<dialog id="fieldDialog" aria-labelledby="fieldHeading">
+  <header><h2 id="fieldHeading">管理参考系结果</h2><button type="button" id="fieldClose" aria-label="关闭">×</button></header>
+  <div id="fieldProviders"></div>
+  <form id="fieldDetail">
+    <label class="control">显示名称<input id="fieldAlias" maxlength="36" autocomplete="off"></label>
+    <div id="fieldParams"></div>
+    <div id="fieldAvailability" role="status"></div>
+    <button id="openFieldSolver" type="button">在求解器中载入这组参数 ↗</button>
+    <p id="fieldRemoval"></p>
+    <div class="ft-row"><button id="removeField" type="button">移除这组场</button><button type="submit" class="primary">保存名称</button></div>
+  </form>
+</dialog>
+<dialog id="catalog" aria-labelledby="catalogTitle">
+  <header><div><h2 id="catalogTitle">插件管理器</h2><p>导入后可拖动标题栏，将窗口停靠到任意一侧。</p></div><button id="closeCatalog" aria-label="关闭插件管理器">×</button></header>
+  <div class="catalog-tools"><input type="search" id="filter" placeholder="搜索插件或算法…" aria-label="搜索插件"><button id="loadPlugin">从文件导入…</button></div>
+  <div id="inventory"></div><div id="pluginMessage" role="status"></div>
+</dialog>
+<input id="pluginFile" type="file" accept=".json" hidden>
+<input id="workspaceFile" type="file" accept=".json" hidden>
+<script src="/app.js"></script><script src="/arrays.js"></script><script src="/geometry.js"></script>
+<script src="/space.js"></script><script src="/lic-gpu.js"></script><script src="/gpu.js"></script><script src="/viewport.js"></script><script src="/windows.js"></script>
+<script src="/fields.js"></script><script src="/field-list.js"></script>
+<script src="/controls.js"></script><script src="/extensions.js"></script><script src="/ivd.js"></script><script src="/gizmo.js"></script><script src="/solids.js"></script><script src="/objects.js"></script><script src="/lic.js"></script><script src="/planes.js"></script>
+<script src="/glyph-sampling.js"></script><script src="/glyphs.js"></script><script src="/explorer.js"></script><script src="/desktop.js"></script>
+</body>
+</html>

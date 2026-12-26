@@ -1,0 +1,17 @@
+{
+  "api": 1,
+  "id": "coreline",
+  "title": "核线与 IVD 标注",
+  "short": "核线标注",
+  "group": "标注",
+  "description": "核线编辑、VTK 原始对照、局部追踪、IVD 阈值与修改历史",
+  "requires": "fmt",
+  "module": "plugin.js",
+  "assets": [
+    "plugin.js",
+    "panel.html",
+    "workspace.js",
+    "inspection.js"
+  ],
+  "color": "#d4484b"
+}

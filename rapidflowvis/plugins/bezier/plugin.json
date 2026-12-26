@@ -1,0 +1,29 @@
+{
+  "api": 1,
+  "id": "bezier",
+  "short": "Bézier",
+  "title": "Bézier · 参考基线",
+  "group": "基线",
+  "color": "#ca4764",
+  "description": "原版 pvBezier 投影裁剪、旋涡筛选与多根体素细分。只计算前向结果。",
+  "controls": [
+    {
+      "kind": "sections"
+    },
+    {
+      "kind": "number",
+      "name": "depth",
+      "label": "连接深度",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "value": 3
+    },
+    {
+      "kind": "check",
+      "name": "segments",
+      "label": "显示局部体素线段",
+      "value": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+numpy
+scipy
+netCDF4
+Pillow
+vtk
+torch
+# Optional accelerators
+numba
+h5py
+# Plotly compatibility view when no local FMT template is configured
+plotly
